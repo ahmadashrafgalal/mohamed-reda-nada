@@ -20,7 +20,7 @@ if(!home)graph.push({'@type':'BreadcrumbList',itemListElement:['الرئيسية
 fs.mkdirSync(dir,{recursive:true})
 fs.writeFileSync(dir+'index.html',`<!doctype html>
 <html lang="ar-EG" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
+${home?'<meta name="google-site-verification" content="e00RA4nvm7DsOUWzoyg4kqo08kUDTzJ1TotYEC5NLKg" />':''}<title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0a1c30">
 <link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="${name}"><meta property="og:locale" content="ar_EG"><meta property="og:type" content="${home?'website':'article'}">
