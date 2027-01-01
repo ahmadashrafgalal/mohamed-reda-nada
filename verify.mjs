@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import guides from './guides.mjs'
 const root='https://mohamed-reda-nada.ahmadinsights.space/'
-const urls=['',...guides.map(g=>g[0]+'/')].map(x=>root+x)
+const urls=['','mohamed-reda-nada/',...guides.map(g=>g[0]+'/')].map(x=>root+x)
 const read=p=>fs.readFileSync('public/'+p,'utf8')
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),urls)
 assert(read('robots.txt').includes(root+'sitemap.xml'))
@@ -15,6 +15,14 @@ for(const url of urls){
  assert.equal(html.match(/<h1>/g).length,1)
  const graph=JSON.parse(html.match(/application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
  assert(graph.some(g=>g['@type']==='WebSite'&&g.url===root&&g.name==='مؤسسة المستشار محمد رضا ندا'))
+ assert(html.includes('href="/mohamed-reda-nada/"'))
+ if(url===root+'mohamed-reda-nada/'){
+  const person=graph.find(g=>g['@type']==='ProfilePage').mainEntity
+  assert.equal(person.name,'محمد رضا ندا')
+  assert.equal(person.url,url)
+  assert.equal(person.affiliation['@id'],root+'#firm')
+ }
+ if(url===root)assert(html.includes('google-site-verification'))
  titles.add(html.match(/<title>(.*?)<\/title>/)[1])
  for(const [,path] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
  const [local,id]=path.split('#')
@@ -32,5 +40,5 @@ for(const [file,w] of [['favicon.png',96],['assets/logo.png',512],['apple-touch-
  assert.equal(img.readUInt32BE(16),w)
  assert.equal(img.readUInt32BE(20),w)
 }
-console.log('7 canonical URLs, sitemap, links, metadata, 3 icons and 100 distinct queries verified')
+console.log('8 canonical URLs, sitemap, links, metadata, 3 icons and 100 distinct queries verified')
 
