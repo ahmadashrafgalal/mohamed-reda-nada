@@ -16,7 +16,7 @@ header{border-bottom:1px solid #ba986858;position:relative;z-index:1}
 .brand small{display:block;color:var(--gold);font:12px/1.7 noto,sans-serif}
 nav{gap:clamp(16px,3vw,46px);font-size:15px}
 nav a:hover,footer a:hover,.brand:hover{color:var(--gold)}
-button{display:none}
+header button{display:none}
 .btn{justify-content:center;gap:10px;border:1px solid var(--gold);padding:11px 23px;color:var(--ink);background:var(--gold);font-size:15px;font-weight:650;border-radius:6px;transition:.2s}
 .btn:hover{background:#ffe2ac;color:var(--ink)}
 .outline,.top{background:transparent;color:white}
@@ -65,8 +65,8 @@ aside p{margin:6px 0}
 @media(max-width:980px){
 .bar{min-height:78px;flex-wrap:wrap}
 nav{order:4;width:100%;padding:12px 0;justify-content:space-around}
-button:not([hidden]){display:block;background:transparent;color:var(--gold);font-size:26px;border:0;cursor:pointer;margin-right:auto}
-button:not([hidden])+nav:not(.open){display:none}
+header button:not([hidden]){display:block;background:transparent;color:var(--gold);font-size:26px;border:0;cursor:pointer;margin-right:auto}
+header button:not([hidden])+nav:not(.open){display:none}
 .grid{grid-template-columns:repeat(2,1fr)}
 .hero:after{background:linear-gradient(90deg,transparent 20%,#061324ab 52%,#061324)}
 .hero h1{font-size:52px}
@@ -114,3 +114,43 @@ nav [aria-current]{color:var(--gold)}
 .portrait p,.bio p{font-size:15px}
 .bio h2{font-size:29px}
 }
+
+.options,.consult .wrap,.casework{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.consult{background:linear-gradient(120deg,#183654,#071627);color:white}
+.consult .wrap,.casework{grid-template-columns:minmax(0,1fr) 345px;gap:6%;align-items:center;padding-block:56px}
+.consult .eyebrow,.consult a:not(.btn):hover{color:var(--gold)}
+.consult h1{font-size:clamp(36px,3.7vw,57px);line-height:1.45;margin:22px 0 12px}
+.consult p{margin:0;color:#e6ebf2;font-size:17px}
+.booking{border:1px solid #b7935c88;padding:24px;text-align:center;background:#07172770;border-radius:10px}
+.booking>a:first-child{font:700 24px amiri,serif}
+.number{display:block;font:600 27px Arial,sans-serif;letter-spacing:2px;color:var(--gold);margin:15px 0 22px}
+.booking small,.listbox small{display:block;margin-top:16px;line-height:1.8}
+.casework{align-items:start}
+.casework h2,.service-end h2{font-size:34px;margin:0 0 12px}
+.casework h3{margin:0;font-size:26px}
+.casework p{margin:8px 0 20px}
+.casework a,.consult-link a{color:var(--bronze);text-decoration:underline;text-underline-offset:4px}
+.situation{display:flex;gap:20px;border-top:1px solid #dfd9ce;padding:26px 0}
+.situation span{font:700 30px amiri;color:var(--bronze)}
+.situation p{margin-bottom:8px}
+.casework aside{margin:12px 0 22px}
+.casework aside p{margin-bottom:0}
+.source,.listbox p{font-size:14px;color:#495362}
+.listbox{padding:26px;background:white;border:1px solid #ded8ca;border-radius:10px}
+.listbox label{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid #eee7da;cursor:pointer;font-size:15px}
+.listbox input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--ink);transform:translateY(3px)}
+.listbox .btn{margin-top:18px;width:100%;font-family:inherit;cursor:pointer}
+.consult-link,.related{display:flex;gap:12px;align-items:center;margin-top:32px;padding:20px;background:#f0ece3;flex-wrap:wrap}
+.consult-link{justify-content:space-between}
+.service-end{padding-bottom:56px}
+.related svg:last-child{margin-right:auto}
+@media(min-width:981px) and (max-width:1210px){nav{gap:14px;font-size:14px}.top{padding:8px 12px}}
+@media(max-width:980px){.casework,.consult .wrap{grid-template-columns:1fr;gap:24px;padding-block:36px}.booking{max-width:460px}.casework h2,.service-end h2{font-size:30px}}
+@media(max-width:680px){.options{grid-template-columns:1fr}.consult p{font-size:15px}.situation{gap:12px}.booking,.listbox{padding:18px}.related{font-size:14px;padding:14px;gap:6px}}
+@media print{
+ body:has(.listbox){background:white;color:black}
+ body:has(.listbox) :is(header,footer,.service-end,.booking,.consult p,.eyebrow,.casework>section:first-child,.listbox button,.listbox p){display:none}
+ .consult{background:white;color:black}.consult .wrap,.casework{display:block;padding:0}
+ .consult h1{font-size:28px}.listbox{border:0;padding:0}
+}
+
