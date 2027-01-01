@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import guides from './guides.mjs'
 const root='https://mohamed-reda-nada.ahmadinsights.space/'
-const urls=['','mohamed-reda-nada/',...guides.map(g=>g[0]+'/')].map(x=>root+x)
+const urls=['','mohamed-reda-nada/','eda-lawyer/','pharmacy-lawyer/',...guides.map(g=>g[0]+'/')].map(x=>root+x)
 const read=p=>fs.readFileSync('public/'+p,'utf8')
 assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),urls)
 assert(read('robots.txt').includes(root+'sitemap.xml'))
@@ -12,6 +12,8 @@ for(const url of urls){
  assert(html.includes('rel="canonical" href="'+url+'"'))
  assert(html.includes('property="og:url" content="'+url+'"'))
  assert(html.includes('href="/favicon.png"'))
+ assert(!html.includes('undefined'))
+ assert(html.includes('href="/#services"'))
  assert.equal(html.match(/<h1>/g).length,1)
  const graph=JSON.parse(html.match(/application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
  assert(graph.some(g=>g['@type']==='WebSite'&&g.url===root&&g.name==='مؤسسة المستشار محمد رضا ندا'))
@@ -23,6 +25,14 @@ for(const url of urls){
   assert.equal(person.affiliation['@id'],root+'#firm')
  }
  if(url===root)assert(html.includes('google-site-verification'))
+ if(url.endsWith('-lawyer/')){
+  const service=graph.find(g=>g['@type']==='Service')
+  assert.equal(service.provider['@id'],root+'#firm')
+  assert.equal(service.url,url)
+  assert.equal(graph.find(g=>g['@type']==='WebPage').mainEntity['@id'],service['@id'])
+  assert.equal(html.match(/type="checkbox"/g).length,5)
+  assert(read('index.html').includes('href="/'+url.slice(root.length)+'"'))
+ }
  titles.add(html.match(/<title>(.*?)<\/title>/)[1])
  for(const [,path] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
  const [local,id]=path.split('#')
@@ -40,5 +50,5 @@ for(const [file,w] of [['favicon.png',96],['assets/logo.png',512],['apple-touch-
  assert.equal(img.readUInt32BE(16),w)
  assert.equal(img.readUInt32BE(20),w)
 }
-console.log('8 canonical URLs, sitemap, links, metadata, 3 icons and 100 distinct queries verified')
+console.log('10 canonical URLs, sitemap, links, metadata, 3 icons and 100 distinct queries verified')
 
